@@ -1,0 +1,22 @@
+{
+  "name": "saucedemo-e2e-playwright-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end test automation for Sauce Demo using Playwright and TypeScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:modules": "playwright test tests/modules",
+    "test:e2e": "playwright test tests/journeys",
+    "test:critical": "playwright test --grep @critical",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

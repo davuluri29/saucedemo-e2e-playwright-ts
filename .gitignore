@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Saved login session (created by the setup step)
+.auth/
+
+# Environment and system files
+.env
+*.log
+.DS_Store
