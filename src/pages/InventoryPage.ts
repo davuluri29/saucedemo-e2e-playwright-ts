@@ -29,6 +29,14 @@ export class InventoryPage {
     return this.items.filter({ has: this.page.getByTestId('inventory-item-name').getByText(name, { exact: true }) });
   }
 
+  /**
+   * The Add to cart / Remove button of one product. The picture and the title
+   * are also exposed as buttons, so the name filter keeps this to the one real button.
+   */
+  cartButton(name: string): Locator {
+    return this.item(name).getByRole('button', { name: /^(Add to cart|Remove)$/ });
+  }
+
   async addToCart(name: string): Promise<void> {
     await this.item(name).getByRole('button', { name: 'Add to cart' }).click();
   }

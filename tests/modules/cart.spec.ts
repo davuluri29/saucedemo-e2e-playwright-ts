@@ -26,7 +26,7 @@ test.describe('CART: add items', () => {
     await inventoryPage.goto();
     await inventoryPage.addToCart(products.backpack.name);
 
-    await expect(inventoryPage.item(products.backpack.name).getByRole('button')).toHaveText('Remove');
+    await expect(inventoryPage.cartButton(products.backpack.name)).toHaveText('Remove');
     await expect(header.cartBadge).toHaveText('1');
 
     await header.openCart();
@@ -52,7 +52,7 @@ test.describe('CART: add items', () => {
       await inventoryPage.addToCart(product.name);
     }
     for (const product of chosen) {
-      await expect(inventoryPage.item(product.name).getByRole('button')).toHaveText('Remove');
+      await expect(inventoryPage.cartButton(product.name)).toHaveText('Remove');
     }
     await expect(header.cartBadge).toHaveText('3');
 
@@ -89,7 +89,7 @@ test.describe('CART: remove items', () => {
   test('TC-CART-02-01 Remove from the products page', async ({ inventoryPage, header, cartPage }) => {
     await inventoryPage.removeFromCart(products.backpack.name);
 
-    await expect(inventoryPage.item(products.backpack.name).getByRole('button')).toHaveText('Add to cart');
+    await expect(inventoryPage.cartButton(products.backpack.name)).toHaveText('Add to cart');
     await expect(header.cartBadge).toHaveText('1');
 
     await header.openCart();
