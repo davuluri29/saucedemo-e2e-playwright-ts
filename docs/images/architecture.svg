@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="760" fill="#FFFFFF"/>
+
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1A202C">Framework architecture: saucedemo-e2e-playwright-ts</text>
+  <text x="500" y="58" text-anchor="middle" font-size="13" fill="#4A5568">Each layer only talks to the layer below it</text>
+
+  <!-- 1. TESTS -->
+  <rect x="270" y="76" width="460" height="124" rx="12" fill="#E6F0FB" stroke="#2B6CB0" stroke-width="2"/>
+  <text x="500" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#1A365D">1. TESTS: what is checked, and every assertion</text>
+  <rect x="290" y="114" width="200" height="72" rx="8" fill="#FFFFFF" stroke="#2B6CB0"/>
+  <text x="390" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#1A202C">Module tests</text>
+  <text x="390" y="156" text-anchor="middle" font-size="12" fill="#4A5568">auth, catalogue, cart,</text>
+  <text x="390" y="173" text-anchor="middle" font-size="12" fill="#4A5568">checkout, resilience</text>
+  <rect x="510" y="114" width="200" height="72" rx="8" fill="#FFFFFF" stroke="#2B6CB0"/>
+  <text x="610" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#1A202C">Journey test</text>
+  <text x="610" y="156" text-anchor="middle" font-size="12" fill="#4A5568">purchase journey,</text>
+  <text x="610" y="173" text-anchor="middle" font-size="12" fill="#4A5568">login to logout</text>
+
+  <!-- 2. FIXTURES -->
+  <rect x="270" y="244" width="460" height="100" rx="12" fill="#EFE7FA" stroke="#6B46C1" stroke-width="2"/>
+  <text x="500" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#322659">2. FIXTURES: ready-made starting state</text>
+  <text x="500" y="296" text-anchor="middle" font-size="13" fill="#1A202C">authenticatedSession  ·  inventoryPage</text>
+  <text x="500" y="318" text-anchor="middle" font-size="13" fill="#1A202C">cartWithItems  ·  checkoutReady</text>
+
+  <!-- 3. PAGE OBJECTS -->
+  <rect x="270" y="388" width="460" height="128" rx="12" fill="#DDF3EE" stroke="#1A7F6B" stroke-width="2"/>
+  <text x="500" y="414" text-anchor="middle" font-size="15" font-weight="700" fill="#134E4A">3. PAGE OBJECTS: locators and actions only</text>
+  <text x="500" y="440" text-anchor="middle" font-size="13" fill="#1A202C">Login  ·  Inventory  ·  ProductDetail  ·  Cart</text>
+  <text x="500" y="462" text-anchor="middle" font-size="13" fill="#1A202C">CheckoutInfo  ·  CheckoutOverview  ·  CheckoutComplete</text>
+  <text x="500" y="488" text-anchor="middle" font-size="13" fill="#1A202C">+ HeaderComponent (cart badge, menu, logout)</text>
+
+  <!-- 4. PLAYWRIGHT -->
+  <rect x="270" y="560" width="460" height="80" rx="12" fill="#E4F4DC" stroke="#3C8A2E" stroke-width="2"/>
+  <text x="500" y="588" text-anchor="middle" font-size="15" font-weight="700" fill="#1C4532">4. PLAYWRIGHT</text>
+  <text x="500" y="612" text-anchor="middle" font-size="13" fill="#1A202C">test runner, assertions, auto-waiting, drives Chromium</text>
+
+  <!-- 5. APP -->
+  <rect x="270" y="684" width="460" height="64" rx="12" fill="#FDEBD8" stroke="#C05621" stroke-width="2"/>
+  <text x="500" y="711" text-anchor="middle" font-size="15" font-weight="700" fill="#7B341E">5. SAUCE DEMO</text>
+  <text x="500" y="732" text-anchor="middle" font-size="13" fill="#1A202C">https://www.saucedemo.com (application under test)</text>
+
+  <!-- vertical arrows -->
+  <line x1="500" y1="200" x2="500" y2="242" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="344" x2="500" y2="386" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="516" x2="500" y2="558" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="640" x2="500" y2="682" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- LEFT: pre-run setup -->
+  <rect x="30" y="244" width="200" height="100" rx="12" fill="#FBE3EA" stroke="#B83280" stroke-width="2"/>
+  <text x="130" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#521B41">PRE-RUN SETUP</text>
+  <text x="130" y="296" text-anchor="middle" font-size="13" fill="#1A202C">1. Health check</text>
+  <text x="130" y="318" text-anchor="middle" font-size="13" fill="#1A202C">2. Login saved once</text>
+  <line x1="230" y1="294" x2="268" y2="294" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- LEFT: configuration -->
+  <rect x="30" y="560" width="200" height="80" rx="12" fill="#EDF2F7" stroke="#4A5568" stroke-width="2"/>
+  <text x="130" y="586" text-anchor="middle" font-size="14" font-weight="700" fill="#1A202C">playwright.config.ts</text>
+  <text x="130" y="608" text-anchor="middle" font-size="12" fill="#4A5568">URL, retries, workers,</text>
+  <text x="130" y="624" text-anchor="middle" font-size="12" fill="#4A5568">reporters, projects</text>
+  <line x1="230" y1="600" x2="268" y2="600" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- RIGHT: data and utilities -->
+  <rect x="770" y="76" width="200" height="124" rx="12" fill="#FFF4CC" stroke="#B7791F" stroke-width="2"/>
+  <text x="870" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#5F370E">DATA + UTILITIES</text>
+  <text x="870" y="124" text-anchor="middle" font-size="13" fill="#1A202C">users  ·  products</text>
+  <text x="870" y="144" text-anchor="middle" font-size="13" fill="#1A202C">customers  ·  messages</text>
+  <text x="870" y="166" text-anchor="middle" font-size="13" fill="#1A202C">pricing calculator</text>
+  <text x="870" y="184" text-anchor="middle" font-size="11" font-style="italic" fill="#4A5568">expected values, not from the screen</text>
+  <line x1="770" y1="138" x2="732" y2="138" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- RIGHT: reports -->
+  <rect x="770" y="560" width="200" height="80" rx="12" fill="#EDF2F7" stroke="#4A5568" stroke-width="2"/>
+  <text x="870" y="586" text-anchor="middle" font-size="14" font-weight="700" fill="#1A202C">REPORTS + EVIDENCE</text>
+  <text x="870" y="608" text-anchor="middle" font-size="12" fill="#4A5568">HTML report, screenshots,</text>
+  <text x="870" y="624" text-anchor="middle" font-size="12" fill="#4A5568">video, traces</text>
+  <line x1="732" y1="600" x2="768" y2="600" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- RIGHT: CI note -->
+  <rect x="770" y="684" width="200" height="64" rx="12" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="870" y="711" text-anchor="middle" font-size="13" font-weight="700" fill="#1A202C">GitHub Actions</text>
+  <text x="870" y="730" text-anchor="middle" font-size="12" fill="#4A5568">runs the same commands</text>
+
+  <!-- LEFT: rule note -->
+  <rect x="30" y="684" width="200" height="64" rx="12" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="130" y="709" text-anchor="middle" font-size="12" font-weight="700" fill="#1A202C">Assertions live in tests.</text>
+  <text x="130" y="727" text-anchor="middle" font-size="12" fill="#4A5568">Page objects never assert.</text>
+</svg>
