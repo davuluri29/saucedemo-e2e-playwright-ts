@@ -4,7 +4,7 @@
 |---|---|
 | **Prepared by** | Padmaja Davuluri |
 | **Date** | 2 December 2026 |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Related documents** | `docs/test-plan.md` (strategy), `docs/scenarios.md`, `docs/test-cases.md` |
 
 ---
@@ -26,7 +26,7 @@ This document explains how the automation is built, why it is built that way, an
 | **Layered architecture** | Each layer has one job and only calls the layer below it | The whole structure |
 | **Page Object Model** | One class per page holds that page's locators and actions, so a change to the page is fixed in one place | `src/pages/` |
 | **Component object** | A part shared by many pages (the header with cart badge, menu and logout) gets its own class, instead of being repeated in every page object | `src/components/` |
-| **Fixture-based setup** | Tests receive their starting state (logged in, cart filled) from Playwright fixtures, instead of repeating the steps | `src/fixtures/` |
+| **Fixture-based setup** | Tests receive their page objects and a ready logged-in browser from Playwright fixtures, instead of repeating the steps | `src/fixtures/` |
 | **Data-driven testing** | One test runs over a list of inputs (for example four sort options), and each shows as its own result | `tests/modules/` with `src/data/` |
 | **Single source of truth for data** | Expected names, prices and texts are defined once and reused | `src/data/` |
 | **Independent expected values** | Expected totals are calculated from the data, not read back from the page | `src/utils/pricing.ts` |
@@ -100,7 +100,7 @@ saucedemo-e2e-playwright-ts/
 | Layer | Responsibility | Must not |
 |---|---|---|
 | **Tests** | State the scenario, run the steps, hold every assertion | Contain locators or hard-coded data |
-| **Fixtures** | Prepare the starting state (logged in, cart filled, at checkout) | Assert what a test is checking |
+| **Fixtures** | Prepare the starting state (a logged-in browser and ready page objects) | Assert what a test is checking |
 | **Page objects** | Locators and actions for one page | Contain assertions or test data |
 | **Data** | Users, products, customers and expected texts, typed | Contain logic |
 | **Utilities** | Calculate expected prices and tax | Read values from the screen |
@@ -115,32 +115,35 @@ saucedemo-e2e-playwright-ts/
 
 ## 6. Fixtures and login
 
-Playwright's built-in fixtures (`page`, `context`, `request`) are extended with custom fixtures through `test.extend`:
+Playwright's built-in fixtures (`page`, `context`, `request`) are extended with custom fixtures through `test.extend`, in `src/fixtures/index.ts`. Every spec imports `test` and `expect` from there.
 
 | Fixture | Provides |
 |---|---|
-| `authenticatedSession` | A logged-in browser, using the session saved by the setup step |
-| `inventoryPage` | The products page, already logged in |
-| `cartWithItems` | A cart holding chosen items, added through the page objects from `products.ts` |
-| `checkoutReady` | Checkout step one with items in the cart |
+| `loginPage`, `inventoryPage`, `productDetailPage`, `cartPage` | A page object for that page, ready to use |
+| `checkoutInfoPage`, `checkoutOverviewPage`, `checkoutCompletePage` | A page object for each checkout step |
+| `header` | The shared header: cart badge, menu and logout |
+| `loginAs(user)` | Replaces the saved session by logging in through the login page as another user, for example `loginAs('problem')` |
 
-**Pre-run setup** is a Playwright "setup" project that all test projects depend on. If it fails, the dependent tests are skipped, so the run shows one clear cause.
+Filling the cart is done in the test itself, through the page objects and the product data (a small helper or a `beforeEach`). This keeps the starting state visible in the test, so a reader sees which items are in the cart.
 
-1. **Health check (`health.setup.ts`):** the base URL answers with success, the login page loads with its username, password and login controls visible.
-2. **Login setup (`auth.setup.ts`):** `standard_user` logs in through the login page, and the session is saved to `.auth/standard.json`, which is excluded from source control.
+**Pre-run setup** is a chain of Playwright "setup" projects: `health`, then `auth`, then the test project. If one fails, everything after it is skipped, so the run shows one clear cause.
+
+1. **Health check (`health.setup.ts`):** the base URL answers with success, and the login page loads with its username and password fields visible and the login button enabled.
+2. **Login setup (`auth.setup.ts`):** `standard_user` logs in through the login page, and the session is saved to `.auth/standard.json`, which is excluded from source control. The step fails with a clear message if nothing was saved.
 
 **How each group of tests starts**
 
 | Tests | Starting state |
 |---|---|
-| Catalogue, cart, checkout | Reuse the saved session |
-| Authentication | Fresh, logged-out browser |
-| End-to-end journey | Logs in through the login page as its first step |
-| `performance_glitch_user` | Logs in through the page as that user |
+| Catalogue, cart, checkout | Reuse the saved `standard_user` session, with an empty cart |
+| Authentication (login, locked-out, no session) | Fresh browser with no session, set by `test.use({ storageState: { cookies: [], origins: [] } })` |
+| Logout | Reuses the saved session, then logs out |
+| End-to-end journey | Fresh browser, logs in through the login page as its first step |
+| `performance_glitch_user` | Fresh browser, logs in through the login page as that user |
 
 Each test runs in its own browser context, so tests are independent and need no logout between them.
 
-**Confirmation still pending:** reusing the saved session depends on how the application stores its session. I will confirm this when the login setup is first built, by opening the products page using only the saved file. If it does not work cleanly, `authenticatedSession` logs in through the login page instead, and this section is updated.
+**Confirmed:** reusing the saved session works with this application. The saved file holds the browser's cookies and storage, and the products page opens from it without logging in. This was confirmed on 2 December 2026. No fallback to logging in through the screen was needed.
 
 ## 7. Test data and calculation
 
@@ -215,7 +218,7 @@ Each test runs in its own browser context, so tests are independent and need no 
 |---|---|---|
 | Assertions in tests, not page objects | A reader sees what is checked | Slightly more code in tests |
 | Saved session for most tests | Faster and tests start at the point they need | An extra setup step, and the saved session must stay valid |
-| Layered fixtures | Short tests with no repeated setup | Fixtures must be understood to follow a test |
+| Fixtures for page objects and login | Short tests with no repeated setup | Fixtures must be understood to follow a test |
 | Expected values from data and a calculator | Catches wrong values on the page | The data files need to be kept current |
 | Module tests plus one journey | Precise failures, plus proof the whole flow works | Some steps are checked twice |
 | Built-in HTML report | Nothing extra to install | No long-term trend history |
