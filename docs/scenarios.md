@@ -5,7 +5,7 @@
 | **Application under test** | Sauce Demo (https://www.saucedemo.com/) |
 | **Prepared by** | Padmaja Davuluri |
 | **Date** | 2 December 2026 |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Related documents** | `docs/test-plan.md` (strategy), `docs/test-cases.md` (detailed test cases) |
 
 ---
@@ -51,7 +51,7 @@ This document lists every scenario identified for Sauce Demo, grouped by module,
 | SC-AUTH-02 | Invalid credentials | Login is refused for a wrong password, an unknown username, an empty username (password filled) and an empty password (username filled). The correct error is shown for each and the user stays on the login page | P1 | Negative | 4 | Yes | Yes |
 | SC-AUTH-03 | Locked-out user | `locked_out_user` is refused with the locked-out message | P1 | Negative | 1 | Yes | Yes |
 | SC-AUTH-04 | Access without login | Opening the products page and the cart directly, without a session, is refused and the user is sent to the login page | P1 | Negative | 2 | Yes | Yes |
-| SC-AUTH-05 | Logout | A logged-in user logs out, returns to the login page and the session ends | P3 | Positive | 1 | Yes | No |
+| SC-AUTH-05 | Logout | A logged-in user logs out and returns to the login page. The session ends, and a protected page opened afterwards is refused | P3 | Positive | 1 | Yes | No |
 
 **Automation reasons**
 - **01 to 04:** login and access control guard everything else, and they are stable and repeatable. These are the highest-risk entry points.
@@ -92,7 +92,7 @@ This document lists every scenario identified for Sauce Demo, grouped by module,
 | SC-CHK-02 | Required customer information | Each of first name, last name and postal code, when missing, shows the correct error and blocks the next step | P2 | Negative | 3 | Yes | No |
 | SC-CHK-03 | Order totals | The overview shows the same items and prices as the cart. The item total equals the sum of prices, tax is 8% rounded to the cent, and the total equals item total plus tax. Checked for one item and for several | P1 | Positive | 2 | Yes | Yes |
 | SC-CHK-04 | Cancel checkout | Cancelling from the information page and from the overview page returns the user to the cart or catalogue with items kept | P3 | Positive | 2 | No | No |
-| SC-CHK-05 | Checkout with empty cart | Observe whether the application lets a user check out with nothing in the cart | P3 | Exploratory | 1 | No | No |
+| SC-CHK-05 | Checkout with empty cart | Observe whether the application lets a user check out with nothing in the cart. Observed on 2 December 2026: it does, with no warning, and the order completes with a total of $0.00. Recorded as a defect | P3 | Exploratory | 1 | No | No |
 
 **Automation reasons**
 - **01 and 03:** the revenue path and the money calculation. A failure here has the highest business impact.
@@ -160,4 +160,5 @@ These low-risk behaviours are not part of the scenario set. None sits on the pur
 - Adding an item to the cart from the product detail page (the list page path is covered)
 - "Continue shopping" navigation from the cart
 - The menu's "Reset App State" and "About" links
-- Checkout field content rules beyond "required" (for example special characters), since the application only checks that the fields are filled
+- The "Generate PDF order" button on the order confirmation page. The receipt shows the date, name, postal code, items and totals, and no order number
+- Checkout field content rules beyond "required". Observed on 2 December 2026: the postal code accepts any letters, numbers or symbols with no length limit, so there is no format rule to test
