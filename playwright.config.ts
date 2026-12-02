@@ -33,15 +33,22 @@ export default defineConfig({
   },
 
   projects: [
-    // Runs first: health check, then one-time login. If it fails, the tests below are skipped.
+    // 1. Health check. If it fails, everything below is skipped.
     {
-      name: 'setup',
-      testMatch: /.*\.setup\.ts/,
+      name: 'health',
+      testMatch: /health\.setup\.ts/,
     },
+    // 2. One-time login as standard_user. The session is saved to .auth/standard.json.
+    {
+      name: 'auth',
+      testMatch: /auth\.setup\.ts/,
+      dependencies: ['health'],
+    },
+    // 3. The tests. Each one starts from the saved standard_user session.
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-      dependencies: ['setup'],
+      use: { ...devices['Desktop Chrome'], storageState: '.auth/standard.json' },
+      dependencies: ['auth'],
     },
   ],
 });
