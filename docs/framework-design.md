@@ -15,7 +15,9 @@ This document explains how the automation is built, why it is built that way, an
 
 ## 2. Architecture
 
-![Framework architecture](images/architecture.svg)
+![Framework architecture](images/architecture.png)
+
+[Open the diagram as SVG](images/architecture.svg)
 
 **How to read it:** tests describe what is checked and hold the assertions. Fixtures prepare the starting state. Page objects know how to find and use each page. Data and utilities supply expected values, independent of the screen. Playwright drives the browser and produces the evidence.
 
